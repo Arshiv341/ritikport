@@ -32,8 +32,15 @@ export function checkRateLimit(clientKey = 'unknown') {
 }
 
 export function getGeminiConfig() {
-  const rawKey = (process.env.GEMINI_API_KEY || '').trim();
-  const model = (process.env.GEMINI_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
+  const rawKey = (process.env.GEMINI_API_KEY || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .trim();
+  const model =
+    (process.env.GEMINI_MODEL || '')
+      .trim()
+      .replace(/^['"]|['"]$/g, '')
+      .trim() || DEFAULT_GEMINI_MODEL;
 
   if (!rawKey || rawKey === 'your_gemini_api_key_here') {
     return { configured: false, provider: 'gemini', apiKey: null, model };
@@ -167,7 +174,29 @@ export function prepareSuzuContext(messages, activeProfile) {
 }
 
 function mapGeminiHttpError(status, rawText) {
-  const lower = (rawText || '').toLowerCase();
+  let googleStatus = '';
+  let googleReason = '';
+  let googleMessage = '';
+  try {
+    const parsed = JSON.parse(rawText || '{}');
+    googleStatus = parsed?.error?.status || '';
+    googleMessage = (parsed?.error?.message || '').replace(/AIza[0-9A-Za-z_-]+/g, '[REDACTED]');
+    googleReason = parsed?.error?.details?.[0]?.reason || '';
+  } catch {
+    googleMessage = (rawText || '').slice(0, 160).replace(/AIza[0-9A-Za-z_-]+/g, '[REDACTED]');
+  }
+
+  console.error('[Suzu Gemini API]', {
+    httpStatus: status,
+    googleStatus,
+    googleReason,
+    message: googleMessage,
+  });
+
+  const lower = `${rawText || ''} ${googleReason}`.toLowerCase();
+  if (googleReason === 'API_KEY_HTTP_REFERRER_BLOCKED') {
+    return 'Gemini API key has HTTP referrer restrictions, which block server-side Netlify Functions. Use a key without referrer restrictions.';
+  }
   if (status === 400 && lower.includes('api key')) {
     return 'Gemini API key appears invalid. Please verify GEMINI_API_KEY.';
   }
