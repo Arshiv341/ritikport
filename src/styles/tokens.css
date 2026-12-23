@@ -1,0 +1,93 @@
+/* Unified Design System Tokens (Light Software Dev + Dark DevOps) */
+
+:root {
+  /* Shared Typography */
+  --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Geometry */
+  --max-width: 1120px;
+  --radius: 2px;
+  --border-width: 1px;
+  --shadow: none;
+
+  /* Responsive Margins */
+  --margin-desktop: 64px;
+  --margin-tablet: 32px;
+  --margin-mobile: 20px;
+
+  /* Default (Software Developer) Semantic Tokens */
+  --bg: #F6F5F0;
+  --surface: #FFFFFF;
+  --surface-alt: #ECEAE2;
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --text: #141619;
+  --text-secondary: #4D5259;
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-2: #6D28D9;
+  --accent-3: #0891B2;
+  --btn-primary-text: #FFFFFF;
+  --border: rgba(20, 22, 25, 0.14);
+  --header-bg: rgba(246, 245, 240, 0.9);
+  --spotlight-1: rgba(29, 78, 216, 0.14);
+  --spotlight-2: rgba(109, 40, 217, 0.08);
+  --warning: #B45309;
+  --failure: #B91C1C;
+
+  /* Legacy aliases for Suzu / existing references */
+  --sw-bg: #F6F5F0;
+  --sw-surface: #FFFFFF;
+  --sw-surface-alt: #ECEAE2;
+  --sw-text: #141619;
+  --sw-text-secondary: #4D5259;
+  --sw-accent: #1D4ED8;
+  --sw-accent-hover: #1E40AF;
+  --sw-violet: #6D28D9;
+  --sw-cyan: #0891B2;
+  --sw-border: rgba(20, 22, 25, 0.14);
+
+  --devops-bg: #0B0E0D;
+  --devops-surface: #121715;
+  --devops-text: #E2E7E0;
+  --devops-text-secondary: #8C9990;
+  --devops-accent: #84E158;
+  --devops-cyan: #38BDF8;
+  --devops-warning: #F59E0B;
+  --devops-failure: #F87171;
+  --devops-border: rgba(132, 225, 88, 0.22);
+}
+
+/* DevOps Identity Semantic Overrides (same system, dark charcoal + electric lime + cyan + amber) */
+.theme-devops {
+  --bg: #0B0E0D;
+  --surface: #121715;
+  --surface-alt: #171E1B;
+  --card-bg: rgba(18, 23, 21, 0.85);
+  --text: #E2E7E0;
+  --text-secondary: #8C9990;
+  --accent: #84E158;
+  --accent-hover: #65C93A;
+  --accent-2: #38BDF8;
+  --accent-3: #F59E0B;
+  --btn-primary-text: #0B0E0D;
+  --border: rgba(132, 225, 88, 0.22);
+  --header-bg: rgba(11, 14, 13, 0.9);
+  --spotlight-1: rgba(132, 225, 88, 0.14);
+  --spotlight-2: rgba(56, 189, 248, 0.09);
+  --warning: #F59E0B;
+  --failure: #F87171;
+}

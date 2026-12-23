@@ -1,0 +1,68 @@
+.marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: var(--border-width) solid var(--sw-border);
+  border-bottom: var(--border-width) solid var(--sw-border);
+  padding: var(--space-16) 0;
+  background-color: rgba(23, 25, 28, 0.02);
+}
+
+.theme-devops .marquee-wrap {
+  border-color: var(--devops-border);
+  background-color: rgba(143, 191, 122, 0.03);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding-right: var(--space-24);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sw-text-secondary);
+  white-space: nowrap;
+}
+
+.theme-devops .marquee-item {
+  color: var(--devops-text-secondary);
+}
+
+.marquee-sep {
+  color: var(--sw-accent);
+  font-size: 10px;
+}
+
+.theme-devops .marquee-sep {
+  color: var(--devops-accent);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: var(--space-12);
+    padding: 0 var(--space-16);
+  }
+}
