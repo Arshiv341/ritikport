@@ -3,9 +3,9 @@ import emailjs from '@emailjs/browser';
 import { Reveal } from './Reveal';
 import { Magnetic } from './Magnetic';
 
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'DlIUUIGhaUMC0lHyB';
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'form';
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_45qdv14';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,7 +24,9 @@ export function ContactSection({
   const [status, setStatus] = useState({ type: 'idle', text: '' });
 
   useEffect(() => {
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    if (EMAILJS_PUBLIC_KEY) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
   }, []);
 
   const handleCopyEmail = async () => {
@@ -58,6 +60,14 @@ export function ContactSection({
     if (validationError) {
       setFieldError(validationError);
       setStatus({ type: 'error', text: validationError });
+      return;
+    }
+
+    if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+      setStatus({
+        type: 'error',
+        text: 'Unable to send your message. Please try again or contact me directly via email.',
+      });
       return;
     }
 
